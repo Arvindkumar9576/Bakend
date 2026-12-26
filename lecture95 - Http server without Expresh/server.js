@@ -17,18 +17,25 @@ const phones = [
 
 const server = http.createServer((req, res) => {
 
-    console.log("HTTP Method", req.method);
+    // console.log("HTTP Method", req.method);
     // console.log("HEADERS",req.headers);
     // console.log("url", req.url);
     // console.log(res);
 
-    let url = req.url;
+    let { url, method} = req;
 
     if (url === "/") {
         res.end("<h1>Welcome to ecommerce website</h1>");
-    } else if (url === "/shoes") {
+    } else if (url === "/shoes" && method === "GET") {
         res.setHeader("Content-type", "application/json");
         res.end(JSON.stringify(shoes));
+    } else if (url === "/shoes" && method === "POST") {
+        req.on("data", (chunks) => {
+            // console.log(chunks.toString());
+            
+            shoes.push(JSON.parse(chunks.toString()))
+        })
+        res.end("shoes added");
     } else if (url === "/phones") {
         res.setHeader("Content-type", "application/json");
         res.end(JSON.stringify(phones));
@@ -36,7 +43,7 @@ const server = http.createServer((req, res) => {
         res.end("not found");
     }
 
-    res.statusCode = "201";
+    // res.statusCode = "201";
     // res.end("Hello, this is response");
     // res.end("<h1>This html</h1> <mark>this is mark tag</mark>")
     //   res.setHeader("Content-type" , "text/plain")
