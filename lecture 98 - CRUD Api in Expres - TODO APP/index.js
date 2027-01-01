@@ -1,11 +1,12 @@
 import express, { json } from "express"
 import crypto from "node:crypto"
 import fs from "node:fs/promises"
-import { todo } from "node:test"
+import cors from "cors"
 
 const app = express()
 const PORT = 5005
 app.use(express.json())
+// app.use(cors())
 
 async function getTodosFromFile() {
 
@@ -68,6 +69,7 @@ app.post("/todos", async (req, res) => {
 
 app.get("/todos", async (req, res) => {
     let data = await getTodosFromFile()
+    // res.setHeader("access-Controll_Allow_Origi", "http://127.0.0.1:5501")
     res.status(200).json({
         success: true,
         message: "data todos fetch successfully",
